@@ -7,6 +7,6 @@ using namespace std;
 char* dupStr(const char* s)
 {
     char* t = new char[strlen(s) + 1];
-    strcpy(t, s);
+    strcpy_s(t, strlen(s) + 1, s);
     return t;
 }
