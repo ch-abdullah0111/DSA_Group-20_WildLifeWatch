@@ -114,3 +114,108 @@ public:
         }
     }
 };
+
+struct SightNode
+{
+    int id;
+    char* animal;
+    char* locName;
+    int count;
+    SightNode* left;
+    SightNode* right;
+};
+
+class BST
+{
+    SightNode* root;
+    SightNode* insert(SightNode* r, SightNode* n)
+    {
+        if (r == nullptr)
+            return n;
+        if (n->id < r->id)
+            r->left = insert(r->left, n);
+        else
+            r->right = insert(r->right, n);
+        return r;
+    }
+    void inorder(SightNode* r)
+    {
+        if (r == nullptr)
+            return;
+        inorder(r->left);
+        cout << "ID " << r->id << ": " << r->animal << " x" << r->count << " at " << r->locName << endl;
+        inorder(r->right);
+    }
+    void clear(SightNode* r)
+    {
+        if (r == nullptr)
+            return;
+        clear(r->left);
+        clear(r->right);
+        delete[] r->animal;
+        delete[] r->locName;
+        delete r;
+    }
+public:
+    BST()
+    {
+        root = nullptr;
+    }
+    ~BST()
+    {
+        clear(root);
+    }
+    void add(int id, const char* animal, const char* locName, int count)
+    {
+        SightNode* n = new SightNode;
+        n->id = id;
+        n->animal = dupStr(animal);
+        n->locName = dupStr(locName);
+        n->count = count;
+        n->left = nullptr;
+        n->right = nullptr;
+        root = insert(root, n);
+    }
+    void display()
+    {
+        if (root == nullptr)
+            cout << "No sightings yet" << endl;
+        else
+            inorder(root);
+    }
+    void search(int id)
+    {
+        SightNode* cur = root;
+        while (cur != nullptr && cur->id != id)
+        {
+            if (id < cur->id)
+                cur = cur->left;
+            else
+                cur = cur->right;
+        }
+        if (cur == nullptr)
+            cout << "Sighting not found" << endl;
+        else
+            cout << "ID " << cur->id << ": " << cur->animal << " x" << cur->count << " at " << cur->locName << endl;
+    }
+};
+
+void bfs(Graph& g, int start)
+{
+    bool seen[10] = {false};
+    Queue q;
+    q.enqueue(start);
+    seen[start] = true;
+    while (!q.isEmpty())
+    {
+        int u = q.dequeue();
+        cout << g.getName(u) << " ";
+        for (int v = 0; v < g.getCount(); v++)
+            if (g.connected(u, v) && !seen[v])
+            {
+                seen[v] = true;
+                q.enqueue(v);
+            }
+    }
+    cout << endl;
+}
