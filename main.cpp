@@ -1,5 +1,6 @@
 #include "Person1.h"
 #include "Person2.h"
+#include "Gui.h"
 
 void addSighting(Graph& g, BST& tree, HashTable& animals, Heap& alerts, int& nextId)
 {
@@ -44,6 +45,7 @@ int main()
     g.addPath(1, 3);
     g.addPath(0, 2);
     g.addPath(2, 4);
+    return runGui(g, tree, animals, alerts, nextId);
     int choice;
     do
     {
